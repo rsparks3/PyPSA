@@ -26,6 +26,10 @@ The flows `p0` in the network branches at `bus0` can then be found by multiplyin
 
 $$F_l = \sum_i (BK^T)_{li} \theta_i - b_l \theta_l^{\textrm{shift}}$$
 
+## Distributed slack
+
+By default, the slack generator of each sub-network takes up any mismatch between the given active power injections. With `n.lpf(distribute_slack=True)`, the mismatch of each sub-network is instead allocated to its generators before the equations above are solved. The argument `slack_weights` sets the shares as in [`n.pf()`][pypsa.Network.pf]: in proportion to the dispatch (`"p_set"`, the default), to the nominal capacity (`"p_nom"` or `"p_nom_opt"`), or to custom weights per generator or bus.
+
 ## DC networks
 
 For DC networks, it is assumed for the linear power flow that voltage magnitude differences across branches are all small.
